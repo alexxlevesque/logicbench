@@ -55,6 +55,16 @@ Led::Led()
     setDelay(0);
 }
 
+std::vector<PropertyDescriptor> Led::propertyDescriptors() const
+{
+    return {{"label", "Label", PropertyDescriptor::Kind::Text, 0, 0}};
+}
+
+std::map<std::string, std::string> Led::properties() const
+{
+    return {{"label", label()}};
+}
+
 // ----------------------------------------------------------------- Clock ---
 
 Clock::Clock()

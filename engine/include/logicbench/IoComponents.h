@@ -37,6 +37,11 @@ public:
     bool evaluate() override { return false; }   // nothing downstream to drive
 
     Signal value() const { return pin(0).signal(); }
+
+    // Only the label: an LED holds no state of its own. Listing it is what
+    // puts the Label field in the Properties dock.
+    std::vector<PropertyDescriptor> propertyDescriptors() const override;
+    std::map<std::string, std::string> properties() const override;
 };
 
 /// A free-running clock. The component itself holds no logic: Simulator

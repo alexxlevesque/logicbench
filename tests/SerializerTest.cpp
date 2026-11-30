@@ -74,6 +74,24 @@ TEST(SerializerTest, GateInputCountSurvivesTheRoundTrip)
     EXPECT_EQ(loaded->wires().size(), 1u);
 }
 
+TEST(SerializerTest, AnLedLabelIsAnEditablePropertyAndSurvivesTheRoundTrip)
+{
+    // The Properties dock shows one editor per descriptor, so without this
+    // an LED could not be named on the canvas.
+    Led led;
+    const auto descriptors = led.propertyDescriptors();
+    ASSERT_EQ(descriptors.size(), 1u);
+    EXPECT_EQ(descriptors.front().name, "label");
+
+    Circuit c;
+    const ComponentId id = c.add(std::make_unique<Led>());
+    EXPECT_TRUE(c.component(id)->setProperty("label", "S"));
+    EXPECT_EQ(c.component(id)->properties().at("label"), "S");
+
+    std::unique_ptr<Circuit> loaded = CircuitSerializer::fromJson(CircuitSerializer::toJson(c));
+    EXPECT_EQ(loaded->component(id)->label(), "S");
+}
+
 TEST(SerializerTest, SubcircuitsAreStoredInlineSoFilesAreSelfContained)
 {
     auto inner = std::make_unique<Circuit>();
